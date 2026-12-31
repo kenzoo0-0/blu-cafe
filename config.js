@@ -2,6 +2,11 @@
  * Replace placeholders with verified details when available.
  * Image paths are relative to index.html.
  */
+const responsivePhoto = (name, sizes) => ({
+  src: `assets/${name}.jpg`,
+  srcset: `assets/${name}-960.webp 960w, assets/${name}-1800.webp 1800w`,
+  sizes
+});
 window.CAFE_CONFIG = {
   name: "BLU Coffee & Kitchen",
   tagline: "Stay a Little Longer.",
@@ -15,7 +20,7 @@ window.CAFE_CONFIG = {
     description: "Ruang hangat untuk menikmati kopi, berbagi cerita, dan melanjutkan percakapan hingga malam.",
     caption: "01 / ATMOSPHERE REFERENCE",
     image: {
-      src: "assets/coffee-bar.jpg",
+      ...responsivePhoto("coffee-bar", "100vw"),
       alt: "Referensi suasana interior kafe dengan meja kayu dan bar kopi",
       width: 1800, height: 1200
     }
@@ -28,7 +33,7 @@ window.CAFE_CONFIG = {
       "Dari jeda di siang hari hingga obrolan malam, konsep BLU mengundangmu untuk tinggal sedikit lebih lama."
     ],
     image: {
-      src: "assets/interior.jpg",
+      ...responsivePhoto("interior", "(max-width: 700px) 100vw, 55vw"),
       alt: "Referensi sudut interior kafe dengan tanaman dan kursi",
       width: 1800, height: 1234
     }
@@ -53,9 +58,9 @@ window.CAFE_CONFIG = {
   galleryTitle: "BLU.",
   galleryDescription: "Referensi visual untuk suasana yang diinginkan. Foto ini bersifat ilustratif.",
   gallery: [
-    { src: "assets/interior.jpg", alt: "Referensi sudut kafe dengan tanaman dan kursi", caption: "Referensi interior", width: 1800, height: 1234 },
-    { src: "assets/brew.jpg", alt: "Referensi kopi di atas meja", caption: "Referensi kopi", width: 1800, height: 1200 },
-    { src: "assets/cafe-hero.jpg", alt: "Referensi bar kopi dengan pencahayaan hangat", caption: "Referensi pencahayaan", width: 1800, height: 1190 }
+    { ...responsivePhoto("cafe-hero", "(max-width: 700px) 100vw, 65vw"), alt: "Referensi bar kopi dengan pencahayaan hangat", caption: "Referensi pencahayaan", width: 1800, height: 1190 },
+    { ...responsivePhoto("brew", "(max-width: 700px) 50vw, 35vw"), alt: "Referensi kopi di atas meja", caption: "Referensi kopi", width: 1800, height: 1200 },
+    { ...responsivePhoto("interior", "(max-width: 700px) 50vw, 35vw"), alt: "Referensi sudut kafe dengan tanaman dan kursi", caption: "Referensi interior", width: 1800, height: 1234 }
   ],
   location: {
     city: "Jakarta Selatan",
@@ -70,7 +75,7 @@ window.CAFE_CONFIG = {
   visit: {
     heading: "Visit",
     accent: "BLU.",
-    description: "Informasi kunjungan akan diperbarui setelah dikonfirmasi."
+    description: "Temukan alamat, jam buka, dan kontak BLU Coffee & Kitchen."
   },
   contact: {
     email: "",
@@ -79,6 +84,6 @@ window.CAFE_CONFIG = {
     instagramUrl: ""
   },
   footer: {
-    notice: "· Phase 1 preview"
+    notice: "· Cinematic preview"
   }
 };

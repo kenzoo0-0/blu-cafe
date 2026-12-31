@@ -1,0 +1,125 @@
+/* Homepage closing photograph and signature footer. */
+.home-closing {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #191a16;
+}
+.closing-photo { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.closing-photo img {
+  position: absolute;
+  top: -4%;
+  left: 0;
+  width: 100%;
+  height: 108%;
+  object-fit: cover;
+  object-position: center 52%;
+  translate: 0 var(--closing-drift, 0px);
+  scale: 1.025;
+  transition: scale 1.1s cubic-bezier(.22,1,.36,1);
+}
+.closing-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(17,18,15,.88), rgba(17,18,15,.48) 52%, rgba(17,18,15,.12)),
+    linear-gradient(0deg, #10110f, transparent 40%);
+}
+.closing-photo-credit {
+  position: absolute;
+  z-index: 1;
+  right: max(5vw, 20px);
+  bottom: 20px;
+  color: #e1d9ce;
+  font: 11px var(--sans);
+  letter-spacing: .1em;
+}
+.closing-content {
+  min-height: clamp(490px, 72svh, 820px);
+  display: flex;
+  align-items: center;
+  padding-block: clamp(70px, 10vw, 150px);
+}
+.closing-copy { max-width: 790px; }
+.closing-copy h2 {
+  margin: 22px 0;
+  color: var(--paper);
+  font: 500 clamp(58px, 7.7vw, 128px)/.98 var(--sans);
+  letter-spacing: -.075em;
+}
+.closing-copy h2 em { font: italic 400 1em var(--serif); color: #e0ba8e; }
+.closing-copy p { max-width: 43ch; color: #e0d8cd; font-size: clamp(16px, 1.3vw, 21px); }
+.closing-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 15px 24px;
+  min-height: 52px;
+  border: 1px solid var(--paper);
+  border-radius: 100px;
+  background: var(--paper);
+  color: #191a16;
+  font: 500 15px var(--sans);
+  transition: background .3s ease, transform .3s ease, box-shadow .3s ease;
+}
+.closing-whatsapp svg { width: 20px; height: 20px; }
+.closing-whatsapp > span[aria-hidden] { transition: transform .3s ease; }
+.closing-whatsapp:hover { background: var(--coffee); transform: translateY(-2px); box-shadow: 0 8px 28px #1117; }
+.closing-whatsapp:hover > span[aria-hidden] { transform: translate(2px,-2px); }
+.closing-ready:not(.closing-visible) .closing-copy { opacity: 0; translate: 0 18px; }
+.closing-ready:not(.closing-visible) .closing-photo img { scale: 1.07; }
+.closing-copy { transition: opacity .65s ease, translate .8s cubic-bezier(.22,1,.36,1); }
+.closing-ready:focus-within .closing-copy { opacity: 1; translate: none; }
+
+.signature-footer {
+  background: #10110f;
+  color: var(--paper);
+  padding-block: clamp(46px, 6vw, 96px) 24px;
+}
+.signature-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1.5fr .7fr .75fr;
+  gap: clamp(24px, 4vw, 70px);
+}
+.signature-brand .brand img { width: 62px; height: 62px; }
+.signature-brand .brand-name { font-size: 34px; }
+.signature-brand p { margin-top: 18px; color: var(--coffee); font: italic 22px var(--serif); }
+.signature-grid h2, .signature-grid h3 {
+  margin-bottom: 12px;
+  font: 500 14px var(--sans);
+  color: var(--paper);
+}
+.signature-grid p, .signature-grid nav a, .signature-contact a { color: var(--muted); font-size: 15px; line-height: 1.65; }
+.signature-details h3 { margin-top: 20px; }
+.signature-nav a { display: block; width: fit-content; }
+.signature-grid a:not(.brand):hover, .signature-bottom a:hover { color: var(--coffee); text-decoration: underline; text-underline-offset: 4px; }
+.signature-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+  margin-top: clamp(36px, 5vw, 80px);
+  padding-top: 18px;
+  color: var(--muted);
+  font: 12px var(--sans);
+}
+@media (max-width: 900px) {
+  .signature-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 700px) {
+  .closing-content { min-height: 520px; align-items: end; padding-block: 60px 80px; }
+  .closing-photo::after {
+    background: linear-gradient(0deg, #10110f 0%, rgba(17,18,15,.82) 38%, rgba(17,18,15,.2) 100%);
+  }
+  .closing-copy h2 { font-size: clamp(48px, 12vw, 76px); }
+  .signature-grid { grid-template-columns: 1fr 1fr; gap: 30px 20px; }
+  .signature-brand, .signature-details { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-closing *, .signature-footer * { transition: none !important; animation: none !important; }
+  .closing-photo img, .closing-ready:not(.closing-visible) .closing-photo img { translate: none; scale: 1.025; }
+  .closing-ready:not(.closing-visible) .closing-copy { opacity: 1; translate: none; }
+  .closing-whatsapp:hover { transform: none; }
+}

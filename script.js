@@ -27,30 +27,6 @@ document.addEventListener('click', event => {
 });
 window.matchMedia('(min-width: 821px)').addEventListener('change', closeNavigation);
 
-const sectionLinks = links.filter(link => link.dataset.section);
-const sections = sectionLinks.map(link => document.getElementById(link.dataset.section));
-function updateActiveLink() {
-  if (document.body.dataset.page !== 'home') return;
-  const marker = window.scrollY + 130;
-  let current = sections[0];
-  sections.forEach(section => {
-    if (section.offsetTop <= marker) current = section;
-  });
-  const pageHeight = document.documentElement.scrollHeight;
-  if (pageHeight > window.innerHeight && window.scrollY + window.innerHeight >= pageHeight - 2) {
-    current = sections[sections.length - 1];
-  }
-  sectionLinks.forEach((link, index) => {
-    const active = sections[index] === current;
-    link.classList.toggle('active', active);
-    if (active) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  });
-}
-window.addEventListener('scroll', updateActiveLink, { passive: true });
-window.addEventListener('resize', updateActiveLink);
-updateActiveLink();
-
 const lightbox = document.querySelector('.lightbox');
 if (lightbox) {
 const preview = lightbox.querySelector('img');
@@ -104,7 +80,6 @@ function observeRevealTargets() {
   revealObserver?.disconnect();
   const height = window.innerHeight;
   const topInset = Math.round(height * 0.10);
-  const bottomInset = Math.round(height * 0.16);
   revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       // Hysteresis keeps the state stable while crossing the inset boundary.
@@ -117,7 +92,7 @@ function observeRevealTargets() {
   }, {
     root: document,
     threshold: [0, 0.12, 0.32],
-    rootMargin: `-${topInset}px 0px -${bottomInset}px 0px`
+    rootMargin: `-${topInset}px 0px 0px 0px`
   });
   revealTargets.forEach(target => revealObserver.observe(target));
 }
@@ -135,7 +110,9 @@ function initializeScrollReveals() {
     '.about-copy > .eyebrow', '.about-copy > h2', '#about-paragraphs > p',
     '.section-heading', '.gallery-item', '.visit-inner > div:first-child > *',
     '.visit-details > div', '.menu-intro > .wrap > *', '.menu-category > h2',
-    '.menu-card', '.footer-main', '.footer-bottom'
+    '.menu-card', '.footer-main', '.footer-bottom', '.about-copy > h1',
+    '#visit .visit-inner > div:first-child > *', '.section-heading h1',
+    '.page-end', '.page-discover > *'
   ].join(','))];
   revealTargets.forEach(target => {
     target.dataset.reveal = 'up';

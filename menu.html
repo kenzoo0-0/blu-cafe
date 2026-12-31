@@ -9,29 +9,36 @@
   <link id="favicon" rel="icon" href="assets/blu-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="apple.css">
+  <link rel="stylesheet" href="cinematic.css">
+  <link rel="stylesheet" href="pages.css">
   <script src="config.js" defer></script>
   <script src="content.js" defer></script>
   <script src="script.js" defer></script>
   <script src="apple-motion.js" defer></script>
+  <script src="cinematic.js" defer></script>
+  <link rel="stylesheet" href="closing.css">
+  <link rel="stylesheet" href="page-end.css">
+  <script src="page-end.js" defer></script>
 </head>
 <body data-page="menu">
   <a class="skip-link" href="#main">Lewati ke konten</a>
   <noscript><p class="noscript-notice">Aktifkan JavaScript untuk menampilkan informasi cafe.</p></noscript>
   <header class="site-header">
+    <div class="reading-progress" aria-hidden="true"></div>
     <div class="header-inner wrap">
-      <a class="brand" href="index.html#home" data-brand>
+      <a class="brand" href="index.html" data-brand>
         <img data-logo alt="" width="43" height="43">
         <span class="brand-name"><span data-brand-primary></span><small data-brand-secondary></small></span>
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Buka navigasi"><span></span><span></span></button>
       <nav id="navigation" class="navigation" aria-label="Navigasi utama">
-        <a class="nav-link" href="index.html#home" data-section="home">Home</a>
-        <a class="nav-link" href="index.html#about" data-section="about">About</a>
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="about.html">About</a>
         <a class="nav-link active" href="menu.html" aria-current="page">Menu</a>
-        <a class="nav-link" href="index.html#gallery" data-section="gallery">Gallery</a>
-        <a class="nav-link" href="index.html#visit" data-section="visit">Visit</a>
+        <a class="nav-link" href="gallery.html">Gallery</a>
+        <a class="nav-link" href="visit.html">Visit</a>
       </nav>
-      <a class="header-cta" href="index.html#visit">Visit Us <span aria-hidden="true">↗</span></a>
+      <a class="header-cta" href="visit.html">Visit Us <span aria-hidden="true">↗</span></a>
     </div>
   </header>
   <main id="main">
@@ -40,20 +47,63 @@
         <div class="eyebrow"><span class="eyebrow-line"></span> BLU COFFEE &amp; KITCHEN</div>
         <h1>Our <em>Menu.</em></h1>
         <p data-field="menuDescription"></p>
+        <nav class="menu-jump" aria-label="Menu categories">
+          <a href="#category-food">Food <span aria-hidden="true">↓</span></a>
+          <a href="#category-drinks">Drinks <span aria-hidden="true">↓</span></a>
+        </nav>
       </div>
     </section>
     <div class="menu-section section">
       <div class="wrap" id="menu-items"></div>
     </div>
+  
+    <section class="page-explore" aria-labelledby="page-explore-title">
+      <div class="wrap page-explore-layout">
+        <figure class="page-explore-visual">
+          <img src="assets/cafe-hero-960.webp" srcset="assets/cafe-hero-960.webp 960w, assets/cafe-hero-1800.webp 1800w" sizes="(max-width: 700px) 100vw, 50vw" width="1800" height="1200" loading="lazy" decoding="async" alt="">
+          <figcaption>Referensi pencahayaan interior </figcaption>
+        </figure>
+        <div class="page-explore-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> EXPLORE BLU</div>
+          <h2 id="page-explore-title">Discover <em>BLU.</em></h2>
+          <nav class="page-explore-nav" aria-label="Explore BLU">
+            <a href="index.html">Home <span aria-hidden="true">&#8599;</span></a>
+            <a href="about.html">About <span aria-hidden="true">&#8599;</span></a>
+            <a href="gallery.html">Gallery <span aria-hidden="true">&#8599;</span></a>
+            <a href="menu.html" aria-current="page">Menu <span aria-hidden="true">&#8599;</span></a>
+            <a href="visit.html">Visit <span aria-hidden="true">&#8599;</span></a>
+          </nav>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="footer">
+  <footer class="signature-footer">
     <div class="wrap">
-      <div class="footer-main">
-        <a class="brand" href="index.html#home" data-brand><img data-logo alt="" width="43" height="43"><span class="brand-name"><span data-brand-primary></span><small data-brand-secondary></small></span></a>
-        <div class="footer-contact"><span>Contact</span><div id="contact-links"></div></div>
+      <div class="signature-grid">
+        <div class="signature-brand">
+          <a class="brand" href="index.html" data-brand><img data-logo alt="" width="64" height="64"><span class="brand-name"><span data-brand-primary></span><small data-brand-secondary></small></span></a>
+          <p data-field="tagline"></p>
+        </div>
+        <div class="signature-details">
+          <h2>Visit Us</h2>
+          <p><a id="closing-address" href="visit.html"></a></p>
+          <h3>Opening Hours</h3>
+          <p data-field="hoursSummary"></p>
+        </div>
+        <nav class="signature-nav" aria-label="Footer navigation">
+          <h2>Explore</h2>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="menu.html">Menu</a>
+          <a href="visit.html">Visit</a>
+        </nav>
+        <div class="signature-contact"><h2>Contact</h2><div id="contact-links"></div></div>
+      </div>
+      <div class="signature-bottom">
+        <span>© <span id="year"></span> <span data-field="name"></span> <span data-field="footer.notice"></span></span> <span data-field="footer.location"></span>
         <a class="back-top" href="#main">Back to top ↑</a>
       </div>
-      <div class="footer-bottom"><span>© <span id="year"></span> <span data-field="name"></span> <span data-field="footer.notice"></span></span><span data-field="footer.location"></span></div>
     </div>
   </footer>
 </body>

@@ -36,14 +36,25 @@
     return node;
   };
   function setImage(node, data) {
+    if (data.sizes) node.sizes = data.sizes;
+    if (data.srcset) node.srcset = data.srcset;
     node.src = assetUrl(data.src);
     node.alt = resolve(data.alt);
     if (data.width) node.width = data.width;
     if (data.height) node.height = data.height;
   }
   const isMenuPage = document.body.dataset.page === 'menu';
-  document.title = isMenuPage ? `Menu — ${config.name}` : `${config.name} — ${resolve(config.tagline)}`;
-  document.querySelector('meta[name="description"]').content = resolve(isMenuPage ? config.menuDescription : config.hero.description);
+  const page = document.body.dataset.page;
+  document.title = page === 'home' ? `${config.name} — ${resolve(config.tagline)}`
+    : `${page[0].toUpperCase() + page.slice(1)} — ${config.name}`;
+  const descriptions = {
+    home: config.hero.description,
+    about: config.about.paragraphs.join(' '),
+    gallery: config.galleryDescription,
+    visit: config.visit.description,
+    menu: config.menuDescription
+  };
+  document.querySelector('meta[name="description"]').content = resolve(descriptions[page]);
   byId('favicon').href = assetUrl(config.logo);
   document.querySelectorAll('[data-field]').forEach(node => {
     node.textContent = resolve(get(node.dataset.field));

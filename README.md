@@ -1,39 +1,19 @@
 # BLU Coffee & Kitchen
 
-Phase 1 is a static café website preview built with HTML, CSS and JavaScript.
-Open `index.html` locally in a browser. The Menu link opens `menu.html`.
-JavaScript is required for the configured
-content, navigation interactions and gallery viewer. No installation or backend
-is required.
+This is the separate cinematic experiment. Open `index.html` locally to preview it. Home, About, Menu, Gallery and Visit each have a dedicated HTML page. JavaScript is required for the configured content, mobile navigation and gallery viewer.
 
-## Edit content
+## Editing
 
-Edit `config.js` to update the brand, tagline, hero, about text, menu, gallery
-and visit information. The page reads this file before `content.js` renders it.
-Menu entries use the `category` IDs in `menuCategories` to group the menu page.
-`script.js` handles navigation and the gallery viewer. `styles.css` contains
-the responsive styles and color palette.
+- `config.js` contains the brand, copy, menu, gallery and business details.
+- `content.js` renders that content. `script.js` handles navigation, gallery interaction and repeatable reveals.
+- `styles.css` supplies the base styles, `apple.css` the earlier experiment's foundation, `cinematic.css` the visual direction and `pages.css` the dedicated-page compositions.
+- `apple-motion.js` handles subtle hero movement. `cinematic.js` updates the reading progress indicator.
+- Photos and local fonts are in `assets/`. The large photos have responsive WebP variants and retain their JPEG originals. Gallery links open the original JPEGs.
 
-## Unconfirmed information
+The six menu entries have no invented prices or descriptions. Menu and café photographs remain labeled as illustrative references. Confirm usage rights and replace reference photography with approved BLU photography before any public release. The temporary logo is `assets/blu-logo.svg`.
 
-- Add verified menu entries to `menu` using `name`, `price`, `description`
-  and `image` fields. The image takes `src`, `alt`, `width` and `height`.
-- Fill in `location.city`, `country`, `address` (an array of lines) and
-  `mapsUrl` when confirmed.
-- Add confirmed `hours` rows with `days` and `time`, and update
-  `hoursSummary` and `hoursPlaceholder` as appropriate.
-- Fill in `contact.email`, `whatsapp` (international digits only) and
-  `instagramUrl` when supplied. Maps and Instagram links must use HTTPS.
-- Update the footer notice once the preview is ready for a different status.
+## Recovery
 
-## Visual assets
+The original site is in the parent folder and the earlier experiment remains in `../experimental-apple/`. The pre-page-split checkpoint is `../backups/BLU-cinematic-before-pages.zip`. The earlier archive is `../backups/BLU-before-cinematic.zip`. Extract an archive into a new folder if recovery is needed. No deployment was performed.
 
-`assets/blu-logo.svg` is a temporary text-based logo. Replace it with an
-approved logo when available and update `logo` in the configuration.
-The menu images in `assets/images/` are optimized illustrative references
-from the local `Menu/` folder. They do not establish product availability,
-ingredients or pricing. Confirm image usage rights before any public release.
-The existing café photographs are illustrative references, not photographs
-of the BLU premises. Replace them with approved images when available.
-Keep image paths relative to `index.html` and update their descriptions and
-dimensions in the configuration. The existing fonts are loaded locally.
+See `DESIGN-REVIEW.md` for the design and test notes.

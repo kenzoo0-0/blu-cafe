@@ -1,0 +1,40 @@
+/* Dedicated pages share the cinematic palette and navigation. */
+.page-discover { border-bottom: 1px solid var(--line); }
+.discover-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 26px; }
+.discover-links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+  font: 400 clamp(30px, 4vw, 60px)/1.1 var(--serif);
+}
+.discover-links a span { font: 18px var(--sans); color: var(--coffee); }
+.discover-links a:hover { color: var(--coffee); }
+body:not([data-page="home"]) .about,
+body:not([data-page="home"]) #gallery,
+body:not([data-page="home"]) .visit-section { min-height: 65svh; }
+body[data-page="about"] .about { padding-block: clamp(64px, 8vw, 130px); }
+body[data-page="about"] .about-image { height: clamp(420px, 58vw, 800px); }
+.about-copy h1, .section-heading h1, .visit-inner h1 {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: clamp(50px, 6.2vw, 104px);
+  line-height: 1.02;
+  letter-spacing: -.065em;
+}
+.about-copy h1 em, .section-heading h1 em, .visit-inner h1 em {
+  font-family: var(--serif);
+  font-weight: 400;
+  color: var(--coffee);
+}
+.about-copy h1, .visit-inner h1 { margin-bottom: 20px; }
+body[data-page="gallery"] .section-heading { margin-bottom: clamp(40px, 6vw, 90px); }
+body[data-page="visit"] .visit-section { display: grid; align-items: center; }
+.page-end { padding-block: 40px; }
+@media (max-width: 700px) {
+  .discover-links { grid-template-columns: 1fr; gap: 0; }
+  .discover-links a { padding: 18px 0; }
+  body[data-page="about"] .about-image { height: clamp(260px, 72vw, 440px); }
+  .about-copy h1, .section-heading h1, .visit-inner h1 { font-size: clamp(42px, 10vw, 64px); }
+}
